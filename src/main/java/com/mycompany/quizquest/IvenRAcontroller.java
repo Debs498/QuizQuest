@@ -20,7 +20,7 @@ public class IvenRAcontroller {
         String portaAmbiente = System.getenv("PORT");
 
         int porta = portaAmbiente == null
-                ? 8080
+                ? 10000
                 : Integer.parseInt(portaAmbiente);
         HttpServer servidor = HttpServer.create(new InetSocketAddress("0.0.0.0", porta), 0);     
      
@@ -124,5 +124,6 @@ public class IvenRAcontroller {
         });
      servidor.start();
      System.out.println("O servidor iniciou");
+     System.out.println("QuizQuest iniciado na porta " + porta);
     }
 }
