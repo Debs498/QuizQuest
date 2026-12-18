@@ -92,7 +92,7 @@ public class IvenRAcontroller {
     QuizFacade facade = new QuizFacade();
 
     String caminho = facade.prepararAtividade(activityID);
-    String resposta = "http://localhost:8080" + caminho;
+    String resposta = "https://quizquest-phbp.onrender.com" + caminho;
 
     byte[] dados = resposta.getBytes(StandardCharsets.UTF_8);
     pedido.getResponseHeaders().set("Content-Type", "text/plain; charset=UTF-8");
