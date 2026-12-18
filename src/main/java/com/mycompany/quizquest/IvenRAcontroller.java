@@ -26,9 +26,47 @@ public class IvenRAcontroller {
      
         servidor.createContext("/config", pedido -> {
 
-            String resposta = "<h2>Configuracao QuizQuest</h2>"
-                    + "<label>Tema:</label>"
-                    + "<input name='theme'>";
+            String resposta = """
+    <h2>Configuracao QuizQuest</h2>
+
+    <label>Tema:</label>
+    <select name="theme">
+        <option value="Kubernetes">Kubernetes</option>
+        <option value="Database">Bases de Dados</option>
+    </select>
+
+    <br><br>
+
+    <label>Dificuldade:</label>
+    <select name="difficulty">
+        <option value="Easy">Facil</option>
+        <option value="Medium">Media</option>
+        <option value="Hard">Dificil</option>
+    </select>
+
+    <br><br>
+
+    <label>Numero de perguntas:</label>
+    <input type="number" name="numberQuestions" value="20">
+
+    <br><br>
+
+    <label>Tempo limite (minutos):</label>
+    <input type="number" name="timeLimit" value="30">
+
+    <br><br>
+
+    <label>Pontuacao minima (%):</label>
+    <input type="number" name="passingScore" value="60">
+
+    <br><br>
+
+    <label>Permitir repeticao:</label>
+    <select name="allowRetry">
+        <option value="true">Sim</option>
+        <option value="false">Nao</option>
+    </select>
+    """;
 
             byte[] dados = resposta.getBytes(StandardCharsets.UTF_8);
             pedido.getResponseHeaders().set(
